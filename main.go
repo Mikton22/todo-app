@@ -1,14 +1,17 @@
 package main
 
 import (
-	"finish1/scanner"
-	"finish1/todo"
+	"fmt"
+	"restapi/http"
+	"restapi/todo"
 )
 
 func main() {
 	todoList := todo.NewList()
+	httpHandlers := http.NewHTTPHandlers(todoList)
+	httpServer := http.NewHTTPServer(httpHandlers)
 
-	scanner := scanner.NewScanner(todoList)
-
-	scanner.Start()
+	if err := httpServer.StartServer(); err != nil {
+		fmt.Println("failed to start http server:", err)
+	}
 }

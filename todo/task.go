@@ -1,32 +1,35 @@
 package todo
 
-import (
-	"time"
-)
+import "time"
 
 type Task struct {
-	Title  string
-	Text   string
-	IsDone bool
+	Title       string
+	Description string
+	Completed   bool
 
-	CreatedAt time.Time
-	DoneAt *time.Time
+	CreatedAt   time.Time
+	CompletedAt *time.Time
 }
 
-func NewTask(title string, text string) Task {
+func NewTask(title string, description string) Task {
 	return Task{
-		Title: title,
-		Text: text,
+		Title:       title,
+		Description: description,
+		Completed:   false,
 
-		IsDone: false,
-		CreatedAt: time.Now(),
-		DoneAt: nil,
+		CreatedAt:   time.Now(),
+		CompletedAt: nil,
 	}
 }
 
-func (t *Task) Done() {
-	t.IsDone = true
+func (t *Task) Complete() {
+	completeTime := time.Now()
 
-	now := time.Now()
-	t.DoneAt = &now
+	t.Completed = true
+	t.CompletedAt = &completeTime
+}
+
+func (t *Task) Uncomplete() {
+	t.Completed = false
+	t.CompletedAt = nil
 }
